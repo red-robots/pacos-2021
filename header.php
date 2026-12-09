@@ -16,7 +16,11 @@
 	$rezlink = get_field('reservations', 'option');
 
 ?>
+	
+		<meta name="google-site-verification" content="tf8RHmgrPDgkCV1TX3WwCg6IxiHeNiQO9l9K1Cl1kAE" />
+
 </head>
+	
 
 <body <?php body_class(); ?>>
 	<!-- Gift Card popup -->
