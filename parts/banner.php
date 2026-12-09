@@ -10,7 +10,7 @@
 	// echo '</pre>';
 	// $src = $img['url'];
 	$src =  $img;
-	$alt = $img['alt'];
+	$alt = is_array($img) ? $img['alt'] : ''; // decorative banner; $img is a URL string
 	if( is_front_page() ) {
 		$class = 'homepage';
 		//echo 'hony';
@@ -20,8 +20,8 @@
 		$post = get_post(2); 
 		setup_postdata( $post );
 			$src = get_field('banner');
-			$src = $src['url'];
-			$alt = $src['alt'];
+			$alt = is_array($src) ? $src['alt'] : '';
+			$src = is_array($src) ? $src['url'] : $src;
 			// echo '<pre>';
 			// print_r($src);
 			// echo '</pre>';
