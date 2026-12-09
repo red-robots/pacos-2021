@@ -29,21 +29,21 @@
 			<?php } ?>
 		</div>
 	<?php endif; ?>
-	<?php if( $facebook || $twiiter || $instagram) : ?>
+	<?php if( $facebook || $twitter || $instagram) : ?>
 		<div class="social">
 			<?php if( $facebook ) { ?>
-				<a href="<?php echo $facebook; ?>">
-					<i class="fab fa-facebook"></i>
+				<a href="<?php echo $facebook; ?>" aria-label="Paco's on Facebook">
+					<i class="fab fa-facebook" aria-hidden="true"></i>
 				</a>
 			<?php } ?>
 			<?php if( $twitter ) { ?>
-				<a href="<?php echo $twitter; ?>">
-					<i class="fab fa-twitter"></i>
+				<a href="<?php echo $twitter; ?>" aria-label="Paco's on X (Twitter)">
+					<i class="fab fa-twitter" aria-hidden="true"></i>
 				</a>
 			<?php } ?>
 			<?php if( $instagram ) { ?>
-				<a href="<?php echo $instagram; ?>">
-					<i class="fab fa-instagram"></i>
+				<a href="<?php echo $instagram; ?>" aria-label="Paco's on Instagram">
+					<i class="fab fa-instagram" aria-hidden="true"></i>
 				</a>
 			<?php } ?>
 		</div>
@@ -71,7 +71,7 @@
 						?>
 						<div class="info">
 							<?php if ($attachment_link) { ?>
-								<a href="<?php echo $attachment_link ?>" target="_blank"><img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" /></a>
+								<a href="<?php echo $attachment_link ?>" target="_blank" rel="noopener"><img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" /><span class="sr new-tab-note"> (opens in a new tab)</span></a>
 							<?php } else { ?>
 								<img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" />
 							<?php } ?>
@@ -82,7 +82,7 @@
 				<?php } ?>
 
 				
-<div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank">BW</a></div>
+<div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank" rel="noopener">BW<span class="sr new-tab-note"> (opens in a new tab)</span></a></div>
 				
 			
 		</div><!-- wrapper -->
@@ -94,7 +94,7 @@
 
 <?php wp_footer(); 
 $active = get_field('turn_on_popup', 'option');
-if( $active[0] == 'turnon' && is_front_page() ) {
+if( is_array($active) && isset($active[0]) && $active[0] == 'turnon' && is_front_page() ) {
 ?>
 <?php if(is_front_page()) { ?>
 	<script type="text/javascript">

@@ -1,0 +1,202 @@
+/*
+ * Accessibility fixes for the header (loaded after style.css, see inc/scripts.php).
+ * Plain CSS so it ships without a Sass rebuild. Breakpoints match _variables.scss:
+ * $tabwidth 600px, $midwidth 900px.
+ */
+
+/* ------------------------------------------------------------------
+ * 1a. Desktop sub-menus
+ * Closed sub-menus were only collapsed to max-height:0, so screen readers
+ * still read them and Tab still reached their links. visibility:hidden
+ * removes them from both; hover (mouse) and .submenu-open (toggle button)
+ * show them. visibility is animated by the existing "transition: all .3s",
+ * so the collapse animation still plays.
+ * ------------------------------------------------------------------ */
+.main-navigation .menu ul {
+	visibility: hidden;
+}
+.main-navigation .menu > li:hover > ul,
+.main-navigation .menu > li.submenu-open > ul {
+	visibility: visible;
+}
+@media screen and (min-width: 600px) {
+	.main-navigation .menu > li.submenu-open > ul {
+		max-height: 1000px;
+		overflow: visible;
+		padding-top: 10px;
+		padding-bottom: 10px;
+		margin: 0;
+	}
+	.main-navigation .menu > li.submenu-open > ul li {
+		margin-left: 20px;
+		list-style: none;
+	}
+	.main-navigation .menu > li.submenu-open > ul li a {
+		opacity: 1;
+		padding: 10px;
+	}
+	.main-navigation .menu > li.submenu-open > a:after {
+		transform: scaleX(1);
+		visibility: visible;
+	}
+}
+@media screen and (min-width: 900px) {
+	.main-navigation .menu > li.submenu-open > ul li {
+		margin-left: 0;
+	}
+}
+
+/* Sub-menu toggle: invisible to mouse users (they still use hover), shown
+ * as a small caret when it has keyboard focus or its menu is open. */
+.main-navigation .submenu-toggle {
+	position: absolute;
+	right: -6px;
+	bottom: -4px;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: #fff;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	cursor: pointer;
+	line-height: 1;
+}
+.main-navigation .submenu-toggle:focus,
+.main-navigation li.submenu-open > .submenu-toggle {
+	width: 18px;
+	height: 18px;
+	clip: auto;
+	overflow: visible;
+}
+.main-navigation .submenu-toggle::before {
+	content: "";
+	display: block;
+	width: 0;
+	height: 0;
+	margin: 6px auto 0;
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 6px solid currentColor;
+}
+.main-navigation li.submenu-open > .submenu-toggle::before {
+	border-top: 0;
+	border-bottom: 6px solid currentColor;
+}
+
+/* ------------------------------------------------------------------
+ * 1b. Mobile menu
+ * The off-canvas menu was only slid off-screen, so its links were still
+ * read and focusable while closed. Hide it once the slide-out finishes.
+ * ------------------------------------------------------------------ */
+button.burger {
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	color: inherit;
+}
+nav.mobilemenu {
+	visibility: hidden;
+	transition: transform .55s cubic-bezier(0.785, 0.135, 0.15, 0.86), visibility 0s linear .55s;
+}
+nav.mobilemenu.show {
+	visibility: visible;
+	transition: transform .55s cubic-bezier(0.785, 0.135, 0.15, 0.86), visibility 0s linear 0s;
+}
+/* The items use "transition: all" with staggered delays; without this the
+ * inherited visibility would also be delayed, leaving links unfocusable for
+ * up to ~1.5s after the menu opens. Keep the slide/fade, skip visibility. */
+nav.mobilemenu ul.main li {
+	transition-property: transform, opacity, color;
+}
+nav.mobilemenu ul.main a {
+	transition-property: color, opacity, background-color;
+}
+
+/* ------------------------------------------------------------------
+ * 3. Order & Delivery / Reservations buttons
+ * Same box as the old <a> links: on mobile the <img> is the visible label,
+ * from 900px the label is the .order-btn/.rez-btn background image.
+ * ------------------------------------------------------------------ */
+.site-header .order-btn .options-toggle,
+.site-header .rez-btn .options-toggle {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 10px;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	position: relative;
+	font: inherit;
+}
+.site-header .order-btn .options-toggle img,
+.site-header .rez-btn .options-toggle img,
+.site-header .order-btn a img,
+.site-header .rez-btn a img {
+	display: block;
+	width: 100%;
+}
+@media screen and (min-width: 900px) {
+	.site-header .order-btn .options-toggle {
+		height: 98px;
+		padding: 0;
+	}
+	.site-header .rez-btn .options-toggle {
+		height: 88px;
+		padding: 0;
+	}
+	.site-header .order-btn .options-toggle img,
+	.site-header .rez-btn .options-toggle img,
+	.site-header .order-btn a img,
+	.site-header .rez-btn a img {
+		display: none;
+	}
+}
+
+/* Close button inside the option lists (was a non-focusable <span>). */
+.order-options .closediv .close-options,
+.rez-options .closediv .close-options {
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid #fff;
+	border-radius: 0;
+	cursor: pointer;
+	display: inline-block;
+	color: #fff;
+	padding: 2px 0;
+	margin: 0;
+	text-transform: uppercase;
+	font-family: inherit;
+	font-size: 11px;
+	line-height: 1;
+	font-weight: 400;
+	position: relative;
+	top: -2px;
+}
+.order-options .closediv .close-options:hover,
+.rez-options .closediv .close-options:hover {
+	opacity: .65;
+}
+
+/* ------------------------------------------------------------------
+ * Visible keyboard focus for the controls above (normalize.css removes
+ * the default outline on buttons).
+ * ------------------------------------------------------------------ */
+.site-header button:focus-visible,
+.site-header .orderlink a:focus-visible,
+.main-navigation .sub-menu a:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 4px rgba(0, 0, 0, .55);
+}

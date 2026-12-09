@@ -22,31 +22,7 @@ jQuery(document).ready(function ($) {
 	});
 
 
-	/* Order Option */
-    $(document).on("click","#orderup",function(e){
-    	e.preventDefault();
-    	if( $("div.order-options").length > 0 ) {
-    		$("div.order-options").slideToggle(300);
-    	}
-    });
-
-    $(document).on("click","#closeOrder",function(e){
-    	e.preventDefault();
-    	$("#orderup").trigger('click');
-    });
-
-    /* Order Option */
-    $(document).on("click","#rezup",function(e){
-    	e.preventDefault();
-    	if( $("div.rez-options").length > 0 ) {
-    		$("div.rez-options").slideToggle(300);
-    	}
-    });
-
-    $(document).on("click","#closeRez",function(e){
-    	e.preventDefault();
-    	$("#rezup").trigger('click');
-    });
+	/* Order & Delivery / Reservations toggles: moved to assets/js/a11y.js */
 
 
 	var swiper = new Swiper('#slideshow', {

@@ -31,7 +31,7 @@ $rez_options = get_field('rez_dropdown','option');
 // print_r($active);
 // echo '</pre>';
 
-if( $active[0] == 'turnon' && is_front_page() ) { ?>
+if( is_array($active) && isset($active[0]) && $active[0] == 'turnon' && is_front_page() ) { ?>
 	<div style="display: none;">
 		<div class='ajax popup' >
 			<a href="<?php echo $btnLink; ?>" target="_blank">
@@ -66,78 +66,69 @@ if( $active[0] == 'turnon' && is_front_page() ) { ?>
 			<?php get_template_part('parts/nav'); ?>
 
 
-			<!-- <div class="btn-wrap mobile">
-				<div class="order-btn">
-					<a href="<?php echo $orderLink; ?>">Order and Delivery</a>
-				</div>
-				<div class="rez-btn">
-					<a href="<?php echo $rezLink; ?>">Reservations</a>
-				</div>
-			</div> -->
-
+			<?php
+			/*
+			 * Order & Delivery / Reservations.
+			 * Each control is a real <button> with a text name and aria-expanded
+			 * that shows/hides its list of options (see assets/js/a11y.js).
+			 * The visible label on desktop is drawn by the .order-btn/.rez-btn
+			 * background image; on mobile by the <img>, which is decorative here
+			 * because the button already has a text name.
+			 * If no options are set in ACF, the control falls back to a plain link.
+			 */
+			$header_controls = array(
+				array(
+					'key'     => 'order',
+					'label'   => 'Order &amp; Delivery',
+					'img'     => 'button-order-mobile.png',
+					'link'    => $orderlink,
+					'options' => $order_options,
+				),
+				array(
+					'key'     => 'rez',
+					'label'   => 'Reservations',
+					'img'     => 'button-reservations-mobile.png',
+					'link'    => $rezlink,
+					'options' => $rez_options,
+				),
+			);
+			?>
 			<div class="btn-wrap">
-				<div class="order-btn">
-					<a class="mobile" href="<?php echo $orderlink; ?>" id="orderup">
-						<img src="<?php bloginfo('template_url'); ?>/assets/img/button-order-mobile.png" alt="Order and Delivery">
-					</a>
-					<a class="desktop"  href="#<?php //echo $orderlink;?>" >Order and Deliveryz</a>
+				<?php foreach ( $header_controls as $c ) {
+					$panel_id = $c['key'] . '-options'; ?>
+				<div class="<?php echo $c['key']; ?>-btn">
+					<?php if ( $c['options'] ) { ?>
+						<button type="button" id="<?php echo $c['key']; ?>up" class="options-toggle" aria-expanded="false" aria-controls="<?php echo $panel_id; ?>">
+							<img src="<?php bloginfo('template_url'); ?>/assets/img/<?php echo $c['img']; ?>" alt="">
+							<span class="sr"><?php echo $c['label']; ?></span>
+						</button>
+					<?php } elseif ( $c['link'] ) { ?>
+						<a class="mobile" href="<?php echo esc_url( $c['link'] ); ?>" id="<?php echo $c['key']; ?>up">
+							<img src="<?php bloginfo('template_url'); ?>/assets/img/<?php echo $c['img']; ?>" alt="">
+							<span class="sr"><?php echo $c['label']; ?></span>
+						</a>
+					<?php } ?>
 				</div>
-				<?php if ($order_options) { ?>
-		            <!-- <a href="#" id="orderOption" class="orange">Order</a> -->
-		            <div class="order-options">
-		              <?php foreach ($order_options as $o) {
-		              	// echo '<pre>';
-		              	// print_r($o);
-		                $o_link = $o['link']['url'];
-		                $target = $o['link']['target'];
-		                $o_text = $o['link']['title']; ?>
-		                <?php if ($o_link ) { ?>
-		                  <div class="orderlink">
-		                    <a href="<?php echo $o_link ?>" target="<?php echo $target; ?>">
-		                      <!-- <img src="<?php echo $o_logo['url'] ?>" alt="<?php echo $o['logo']['title'] ?>"> -->
-		                      <?php if ($o_text) { ?>
-		                      <span class="text"><?php echo $o_text ?></span>
-		                      <?php } ?>
-		                    </a>
-		                  </div>
-		                <?php } ?>
-		              <?php } ?>
-		              <div id="closeOrder" class="closediv clear"><span id="close-order">Close</span></div>
-		            </div>
-		        <?php } ?>
-
-
-
-				<div class="rez-btn">
-					<a class="mobile" href="#" target="_blank" id="rezup">
-						<!-- <a class="mobile" href="<?php echo $rezlink; ?>" target="_blank" id="rezup"> -->
-						<img src="<?php bloginfo('template_url'); ?>/assets/img/button-reservations-mobile.png" alt="Reservations">
-					</a>
-					<a class="desktop" href="<?php echo $rezlink; ?>" target="_blank">Reservations</a>
-				</div>
-				<?php if ($rez_options) { ?>
-		            <!-- <a href="#" id="orderOption" class="orange">Order</a> -->
-		            <div class="rez-options">
-		              <?php foreach ($rez_options as $o) {
-		              	// echo '<pre>';
-		              	// print_r($o);
-		                $o_link = $o['link']['url'];
-		                $target = $o['link']['target'];
-		                $o_text = $o['link']['title']; ?>
-		                <?php if ($o_link ) { ?>
-		                  <div class="orderlink">
-		                    <a href="<?php echo $o_link ?>" target="<?php echo $target; ?>">
-		                      <!-- <img src="<?php echo $o_logo['url'] ?>" alt="<?php echo $o['logo']['title'] ?>"> -->
-		                      <?php if ($o_text) { ?>
-		                      <span class="text"><?php echo $o_text ?></span>
-		                      <?php } ?>
-		                    </a>
-		                  </div>
-		                <?php } ?>
-		              <?php } ?>
-		              <div id="closeRez" class="closediv clear"><span id="close-order">Close</span></div>
-		            </div>
-		        <?php } ?>
+				<?php if ( $c['options'] ) { ?>
+					<div class="<?php echo $panel_id; ?>" id="<?php echo $panel_id; ?>">
+					<?php foreach ( $c['options'] as $o ) {
+						$o_link = $o['link']['url'];
+						$target = $o['link']['target'];
+						$o_text = $o['link']['title'];
+						if ( ! $o_link ) { continue; } ?>
+						<div class="orderlink">
+							<a href="<?php echo esc_url( $o_link ); ?>"<?php if ( $target ) { ?> target="<?php echo esc_attr( $target ); ?>"<?php } ?><?php if ( '_blank' === $target ) { ?> rel="noopener"<?php } ?>>
+								<?php if ( $o_text ) { ?>
+								<span class="text"><?php echo $o_text; ?></span>
+								<?php } ?>
+								<?php if ( '_blank' === $target ) { ?><span class="sr new-tab-note"> (opens in a new tab)</span><?php } ?>
+							</a>
+						</div>
+					<?php } ?>
+						<div class="closediv clear"><button type="button" class="close-options" data-toggle="<?php echo $c['key']; ?>up">Close</button></div>
+					</div>
+				<?php } ?>
+				<?php } ?>
 			</div>
 
 
