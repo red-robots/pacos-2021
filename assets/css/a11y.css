@@ -209,3 +209,194 @@ nav.mobilemenu ul.main a {
 #page:focus {
 	outline: none;
 }
+
+/* ==================================================================
+ * Readability fixes from the Dec 10 accessibility recommendations
+ * (items 6, 8, 9, 10 and 15). These do change how the site looks.
+ * ================================================================== */
+
+/* Item 6: page titles sit on the yellow shape and photos (white on
+ * yellow was 2.2:1). A dark panel behind the title gives 11.5:1. */
+section.banner .title h1 {
+	background: rgba(33, 61, 71, .88);
+	padding: .08em .22em .12em;
+}
+/* The theme gives sub-page titles a fixed 400-600px box; shrink it to the
+ * text so the panel hugs the words. */
+section.banner .title:not(.homepage) h1 {
+	width: auto !important;
+	width: fit-content !important;
+}
+
+/* Item 8: low-contrast text.
+ * Light blue links #0999f3 were 2.4-2.7:1 on the cream background;
+ * #0762a3 is 4.9:1 or better. */
+a,
+a:hover,
+a:focus,
+a:active {
+	color: #0762a3;
+}
+/* Keep links that were deliberately white or brand-coloured as they were. */
+.main-navigation a,
+.mobilemenu a,
+.site-header a,
+.site-footer a,
+.elementor-button,
+.view-btn > a,
+.orderlink a,
+.marqii-menus a {
+	color: inherit;
+}
+.main-navigation a,
+.mobilemenu a { color: #fff; }
+
+/* Elementor's default grey text (#7a7a7a, 3.8:1 on cream) used for the
+ * hours, addresses and page copy. #555 is 5.7:1. */
+body[class*="elementor-kit-"] {
+	--e-global-color-text: #555555;
+}
+/* Order & Delivery page: the grey state labels (SC, NC) sit on the blue
+ * panels (1.7:1). White is 7:1. */
+body.page-id-103 .elementor-icon-box-description {
+	color: #fff;
+}
+/* Footer: the "We invite you…" line and "Designed by" credit sat on the
+ * patterned orange, and the credit was faded to 50-70% white. Give both
+ * a solid panel and full white (4.9:1). */
+.site-footer .footer-text {
+	background: #bc5027;
+	padding: 4px 12px;
+}
+.siteby {
+	float: none;
+	clear: both;
+	display: table;
+	width: auto;
+	margin: 26px auto;
+	padding: 4px 12px;
+	background: #bc5027;
+	color: #fff;
+}
+.siteby a {
+	color: #fff;
+}
+/* Marqii menu: inactive tab ("Dinner Menu") was 80% white; the small
+ * allergen notice under the menu was mid-grey. */
+.marqii-menus .marqii-menus__tab {
+	color: #fff;
+}
+.marqii-menus .marqii-menus__tab[aria-selected="true"] {
+	color: #d3aa2a;
+}
+.marqii-menus .marqii-menus__footnote,
+.marqii-menus ~ p,
+.marqii-menus p {
+	color: #333;
+}
+/* Contact form submit button: white on yellow was 2.2:1. */
+.gform_footer input[type=submit],
+.gform_footer button {
+	background-color: #bc5027;
+}
+.gform_footer input[type=submit]:hover,
+.gform_footer button:hover {
+	background-color: #213d47;
+}
+
+/* Item 9: between 900px and 1250px the last menu item ("contact")
+ * wrapped onto a second line, white on the cream page. Tighten the
+ * spacing so the whole menu stays on the dark bar. */
+@media screen and (min-width: 900px) and (max-width: 1249px) {
+	.main-navigation .menu > li {
+		padding: 0 5px;
+	}
+	.main-navigation .menu > li > a {
+		letter-spacing: .3px;
+		font-size: 13px;
+	}
+}
+@media screen and (min-width: 900px) and (max-width: 1049px) {
+	.main-navigation .menu > li {
+		padding: 0 3px;
+	}
+	.main-navigation .menu > li > a {
+		letter-spacing: 0;
+		font-size: 12px;
+	}
+}
+
+/* Item 10: a bold, two-tone focus ring (white inside, dark outside) that
+ * shows on the dark header, the cream page and the orange footer. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible,
+.site-header button:focus-visible,
+.site-header .orderlink a:focus-visible,
+.main-navigation .sub-menu a:focus-visible {
+	outline: 3px solid #1b2a31;
+	outline-offset: 3px;
+	box-shadow: 0 0 0 3px #fff;
+}
+
+/* Item 15: the sub-menu arrow buttons next to "menus" and "gift cards"
+ * were 18 x 18px; make the clickable area 24 x 24px. */
+.main-navigation .submenu-toggle:focus,
+.main-navigation li.submenu-open > .submenu-toggle {
+	width: 24px;
+	height: 24px;
+	right: -10px;
+	bottom: -8px;
+}
+.main-navigation .submenu-toggle::before {
+	margin-top: 9px;
+}
+@media screen and (min-width: 900px) and (max-width: 959px) {
+	.main-navigation .menu > li {
+		padding: 0 2px;
+	}
+	.main-navigation .menu > li > a {
+		font-size: 11px;
+	}
+}
+@media screen and (min-width: 900px) {
+	.main-navigation .menu {
+		white-space: nowrap;
+	}
+	.main-navigation .menu ul {
+		white-space: normal;
+	}
+}
+
+/* Item 7: "Big Texas Flavor in CLT" was an image of text. It is now a
+ * real <h2> in the brand's Luchador oblique face, sized to the same width
+ * the image had (the full .wrap width). */
+section.welcome .wrap {
+	container-type: inline-size;
+}
+section.welcome h2.big-texas {
+	display: block;
+	margin: 0 auto;
+	padding: 0;
+	font-family: 'luchadoroblique', 'luchadorregular', sans-serif;
+	font-weight: normal;
+	font-size: 5.82vw;
+	font-size: 5.82cqw;
+	line-height: 1;
+	letter-spacing: .01em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: #bc5027;
+}
+
+/* Contact page: the address and phone links are stacked one per line,
+ * 19px tall; give each a 24px-tall target. */
+body.page-id-24 .elementor-widget-text-editor p > a {
+	display: inline-block;
+	min-height: 24px;
+	line-height: 24px;
+}

@@ -346,3 +346,89 @@ function bellaworks_hide_empty_headings( $content ) {
 	);
 }
 add_filter( 'the_content', 'bellaworks_hide_empty_headings', 20 );
+
+/**
+ * Gravity Forms accessibility (Dec 10 recommendations, items 16 and 17).
+ *
+ * 16. Turn on autocomplete for name, email and phone fields so browsers and
+ *     assistive tools can fill them in.
+ * 17. The Name field's "First" and "Last" boxes sit under a visible "Name"
+ *     label, but legacy markup doesn't tie them together. Make the group
+ *     explicit, and add a note that * marks a required field.
+ */
+function bellaworks_gf_autocomplete( $form ) {
+	if ( empty( $form['fields'] ) ) {
+		return $form;
+	}
+	$name_parts = array(
+		'2' => 'honorific-prefix',
+		'3' => 'given-name',
+		'4' => 'additional-name',
+		'6' => 'family-name',
+		'8' => 'honorific-suffix',
+	);
+	foreach ( $form['fields'] as $field ) {
+		switch ( $field->type ) {
+			case 'name':
+				$field->enableAutocomplete = true;
+				$inputs = is_array( $field->inputs ) ? $field->inputs : array();
+				foreach ( $inputs as $i => $input ) {
+					$part = substr( strrchr( (string) $input['id'], '.' ), 1 );
+					if ( isset( $name_parts[ $part ] ) && empty( $input['autocompleteAttribute'] ) ) {
+						$inputs[ $i ]['autocompleteAttribute'] = $name_parts[ $part ];
+					}
+				}
+				$field->inputs = $inputs;
+				break;
+			case 'email':
+				$field->enableAutocomplete = true;
+				if ( empty( $field->autocompleteAttribute ) ) {
+					$field->autocompleteAttribute = 'email';
+				}
+				break;
+			case 'phone':
+				$field->enableAutocomplete = true;
+				if ( empty( $field->autocompleteAttribute ) ) {
+					$field->autocompleteAttribute = 'tel';
+				}
+				break;
+		}
+	}
+	return $form;
+}
+add_filter( 'gform_pre_render', 'bellaworks_gf_autocomplete' );
+add_filter( 'gform_pre_validation', 'bellaworks_gf_autocomplete' );
+
+/* Group multi-part fields (Name, Address) under their visible label. */
+function bellaworks_gf_group_complex_fields( $content, $field, $value, $lead_id, $form_id ) {
+	if ( is_admin() || ! in_array( $field->type, array( 'name', 'address' ), true ) ) {
+		return $content;
+	}
+	$label_id = 'gfield_label_' . $form_id . '_' . $field->id;
+	$content  = preg_replace( "/<label class='gfield_label([^']*)'\s*>/", "<label class='gfield_label$1' id='" . $label_id . "'>", $content, 1 );
+	$content  = preg_replace( "/<div class='ginput_complex /", "<div role='group' aria-labelledby='" . $label_id . "' class='ginput_complex ", $content, 1 );
+	return $content;
+}
+add_filter( 'gform_field_content', 'bellaworks_gf_group_complex_fields', 10, 5 );
+
+/* "* indicates a required field" note at the top of forms with required fields. */
+function bellaworks_gf_required_note( $form_string, $form ) {
+	if ( empty( $form['fields'] ) || false !== strpos( $form_string, 'gform_required_legend' ) ) {
+		return $form_string;
+	}
+	$has_required = false;
+	foreach ( $form['fields'] as $field ) {
+		if ( ! empty( $field->isRequired ) ) {
+			$has_required = true;
+			break;
+		}
+	}
+	if ( ! $has_required ) {
+		return $form_string;
+	}
+	$note = '<p class="gform_required_legend">'
+		. '<span class="gfield_required gfield_required_asterisk" aria-hidden="true">*</span> '
+		. esc_html__( 'indicates a required field', 'bellaworks' ) . '</p>';
+	return preg_replace( "/(<div class='gform-body gform_body'>)/", $note . '$1', $form_string, 1 );
+}
+add_filter( 'gform_get_form_filter', 'bellaworks_gf_required_note', 10, 2 );

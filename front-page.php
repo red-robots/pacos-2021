@@ -21,7 +21,7 @@ wp_reset_postdata();
 			<img class="nomobile" src="<?php bloginfo('template_url'); ?>/assets/img/background-2.png" alt="">
 			<div class="contents">
 				<div class="wrap">
-					<div class="title" role="heading" aria-level="2"><img src="<?php bloginfo('template_url'); ?>/assets/img/big-texas-flavor.png" alt="Big Texas Flavor in CLT"></div>
+					<h2 class="title big-texas">Big Texas Flavor in CLT</h2>
 					<div class="zigzag">
 						<img src="<?php bloginfo('template_url'); ?>/assets/img/zigzag.png" alt="">
 					</div>
