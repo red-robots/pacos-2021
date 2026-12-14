@@ -19,7 +19,7 @@
 	$twitter = get_field('twitter','option');
 	$instagram = get_field('instagram','option');
 	?>
-<div class="row-1">
+<div class="row-1" role="region" aria-label="Locations and social media">
 	
 	<div class="clear"></div>
 	<?php if( $address_r ) : ?>
@@ -51,7 +51,7 @@
 </div>
 	
 	<footer id="colophon" class="site-footer" role="contentinfo">
-		<img class="nomobile" src="<?php bloginfo('template_url'); ?>/assets/img/footer.png">
+		<img class="nomobile" src="<?php bloginfo('template_url'); ?>/assets/img/footer.png" alt="">
 		<div class="footer-content cf">
 
 			
@@ -73,7 +73,7 @@
 							<?php if ($attachment_link) { ?>
 								<a href="<?php echo $attachment_link ?>" target="_blank" rel="noopener"><img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" /><span class="sr new-tab-note"> (opens in a new tab)</span></a>
 							<?php } else { ?>
-								<img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" />
+								<img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" />
 							<?php } ?>
 						</div>	
 						<?php } ?>
@@ -101,7 +101,24 @@ if( is_array($active) && isset($active[0]) && $active[0] == 'turnon' && is_front
 		jQuery(document).ready(function ($) {
 			// Popup
 			//alert('triggered');
-			$.colorbox({inline:true, href:".ajax"});
+			// Accessibility: name the dialog, mark it modal, and put focus
+			// somewhere sensible after it closes (it opens on load, so there
+			// is no earlier focus to return to). No visual change.
+			$.colorbox({
+				inline: true,
+				href: ".ajax",
+				returnFocus: false,
+				onComplete: function () {
+					$('#colorbox').attr({ 'aria-modal': 'true', 'aria-label': 'Special offer' });
+				},
+				onClosed: function () {
+					var page = document.getElementById('page');
+					if (page) {
+						page.setAttribute('tabindex', '-1');
+						page.focus({ preventScroll: true });
+					}
+				}
+			});
 		});
 	</script>
 <?php }} ?>

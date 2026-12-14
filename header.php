@@ -55,15 +55,10 @@ if( is_array($active) && isset($active[0]) && $active[0] == 'turnon' && is_front
 		<div class="wrapper flex">
 
 			
-			<?php if( is_front_page() ) { ?>
-	           <h1 class="logo">
-		            <a href="<?php bloginfo('url'); ?>"><?php bloginfo('name'); ?>Paco's Tacos</a>
-	            </h1>
-	        <?php } else { ?>
-	            <div class="logo">
-	            	<a href="<?php bloginfo('url'); ?>"><?php bloginfo('name'); ?>Paco's Tacos</a>
-	            </div>
-	        <?php } ?>
+			<?php // Not a heading: the banner below holds the page's <h1>. ?>
+			<div class="logo">
+				<a href="<?php bloginfo('url'); ?>"><?php bloginfo('name'); ?></a>
+			</div>
 
 
 

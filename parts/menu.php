@@ -1,5 +1,5 @@
 <section class="menus">
-	<img src="<?php bloginfo('template_url'); ?>/assets/img/menu-bg.png">
+	<img src="<?php bloginfo('template_url'); ?>/assets/img/menu-bg.png" alt="">
 	<div class="flex">
 		<div class="contents">
 			<?php if( have_rows( 'menus' ) ) : ?>
@@ -10,7 +10,7 @@
 					?>
 					<div class="menu-item">
 						<a href="<?php echo $pdf; ?>">
-							<img src="<?php echo $i['url'] ?>" alt="<?php echo $i['alt'] ?>">
+							<img src="<?php echo $i['url'] ?>" alt="<?php echo esc_attr( $i['alt'] ) ?>">
 						</a>
 					</div>
 				<?php endwhile; ?>

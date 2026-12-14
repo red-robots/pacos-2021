@@ -18,12 +18,12 @@ wp_reset_postdata();
 		?>
 
 		<section class="welcome">
-			<img class="nomobile" src="<?php bloginfo('template_url'); ?>/assets/img/background-2.png">
+			<img class="nomobile" src="<?php bloginfo('template_url'); ?>/assets/img/background-2.png" alt="">
 			<div class="contents">
 				<div class="wrap">
-					<div class="title"><img src="<?php bloginfo('template_url'); ?>/assets/img/big-texas-flavor.png"></div>
+					<div class="title" role="heading" aria-level="2"><img src="<?php bloginfo('template_url'); ?>/assets/img/big-texas-flavor.png" alt="Big Texas Flavor in CLT"></div>
 					<div class="zigzag">
-						<img src="<?php bloginfo('template_url'); ?>/assets/img/zigzag.png">
+						<img src="<?php bloginfo('template_url'); ?>/assets/img/zigzag.png" alt="">
 					</div>
 					<?php if( $desc ) { ?>
 						<div class="copy">
@@ -31,10 +31,10 @@ wp_reset_postdata();
 						</div>
 					<?php } ?>
 					<div class="pepper">
-						<img src="<?php bloginfo('template_url'); ?>/assets/img/pepper.png">
+						<img src="<?php bloginfo('template_url'); ?>/assets/img/pepper.png" alt="">
 					</div>
 					<div class="fiesta">
-						<img src="<?php bloginfo('template_url'); ?>/assets/img/all-fiesta.png">
+						<img src="<?php bloginfo('template_url'); ?>/assets/img/all-fiesta.png" alt="All fiesta, no siesta">
 					</div>
 				</div>	
 			</div>

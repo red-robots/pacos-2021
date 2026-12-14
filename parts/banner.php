@@ -41,10 +41,10 @@
 		// $img = $src . 'banner-menus.png';
 	}
  ?>
- <section class="banner">
- 	<img src="<?php echo $src; ?>" alt="<?php echo $alt; ?>">
+ <section class="banner" aria-labelledby="page-title">
+ 	<img src="<?php echo $src; ?>" alt="<?php echo esc_attr( $alt ); ?>">
 	<div class="title <?php echo $class; ?>">
-		<h1><?php echo $title; ?></h1>
+		<h1 id="page-title"><?php echo $title; ?></h1>
 	</div>
 <!-- 	<?php if( is_front_page() ) { ?>
 		<img class="plate-intro" src="<?php bloginfo('template_url'); ?>/assets/img/plate-intro.png">
